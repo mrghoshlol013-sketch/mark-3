@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  telegram-master:
+    build:
+      context: ./Telegram_Master
+      dockerfile: Dockerfile
+    container_name: telegram-master
+    
+    volumes:
+      # Persist config, sessions, and storage
+      - ./Telegram_Master/config:/app/config
+      - ./Telegram_Master/sessions:/app/sessions
+      - ./storage:/app/storage
+      - ./Telegram_Master/storage:/app/storage_local
+    
+    environment:
+      # Telegram credentials (set in .env file)
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH}
+      TELEGRAM_PHONE: ${TELEGRAM_PHONE}
+      
+      # Cloud mode settings
+      UPLOADER_CMD: ${UPLOADER_CMD:-relay}
+      RELAY_SRC: ${RELAY_SRC}
+      RELAY_TGT: ${RELAY_TGT}
+      UPLOAD_FOLDER: ${UPLOAD_FOLDER:-/app/storage/uploads}
+      UPLOAD_TARGET: ${UPLOAD_TARGET}
+    
+    restart: unless-stopped
+    
+    # Optional: Run on schedule (requires docker-compose with cron support)
+    # schedule: "0 0 * * *"  # Daily at midnight

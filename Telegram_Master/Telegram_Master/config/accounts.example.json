@@ -1,0 +1,9 @@
+[
+  {
+    "name": "primary",
+    "phone": "+10000000000",
+    "api_id": 12345678,
+    "api_hash": "your_api_hash_from_my_telegram_org",
+    "session": "sessions/10000000000.session"
+  }
+]

@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    image: telegram-uploader:latest
+    stdin_open: true
+    tty: true
+    working_dir: /app
+    volumes:
+      - ./config:/app/config
+      - ./sessions:/app/sessions
+      - ./storage:/app/storage
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  # Headless: no TTY. Set RELAY_SRC / RELAY_TGT (or UPLOAD_FOLDER / UPLOAD_TARGET) in .env
+  worker:
+    build: .
+    image: telegram-uploader:latest
+    profiles: ["cloud"]
+    working_dir: /app
+    volumes:
+      - ./config:/app/config
+      - ./sessions:/app/sessions
+      - ./storage:/app/storage
+    environment:
+      PYTHONUNBUFFERED: "1"
+      UPLOADER_MODE: headless
+      UPLOADER_CMD: ${UPLOADER_CMD:-relay}
+      RELAY_SRC: ${RELAY_SRC:-}
+      RELAY_TGT: ${RELAY_TGT:-}
+      UPLOAD_FOLDER: ${UPLOAD_FOLDER:-}
+      UPLOAD_TARGET: ${UPLOAD_TARGET:-}
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:-}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:-}
+      TELETHON_STRING_SESSION: ${TELETHON_STRING_SESSION:-}
+      SESSION_STRING: ${SESSION_STRING:-}
+      TELEGRAM_SESSION_PATH: ${TELEGRAM_SESSION_PATH:-}
+      TELEGRAM_PHONE: ${TELEGRAM_PHONE:-}
+      TELEGRAM_ACCOUNT_NAME: ${TELEGRAM_ACCOUNT_NAME:-}
+      ACCOUNTS_JSON: ${ACCOUNTS_JSON:-}
+    command: ["python", "-u", "main.py", "--cloud"]

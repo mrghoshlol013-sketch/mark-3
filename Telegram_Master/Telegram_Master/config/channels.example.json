@@ -1,0 +1,16 @@
+{
+  "channels": [
+    {
+      "name": "Example public channel",
+      "id": "@channelusername"
+    },
+    {
+      "name": "Example numeric id",
+      "id": -1001234567890
+    },
+    {
+      "name": "Private invite link",
+      "id": "https://t.me/+INVITE_HASH_HERE"
+    }
+  ]
+}

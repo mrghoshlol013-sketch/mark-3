@@ -1,0 +1,22 @@
+{
+    "downloads": {
+        "3818783709__TO__3818783709": [
+            2
+        ]
+    },
+    "skipped": {
+        "downloads": [
+            "3818783709__TO__3818783709:2"
+        ],
+        "uploads": []
+    },
+    "failed": {
+        "downloads": [],
+        "uploads": []
+    },
+    "last_processed": {},
+    "meta": {
+        "auto_skip_downloaded": true,
+        "version": 11
+    }
+}

@@ -1,0 +1,6 @@
+# Python deps for Telegram_Master (Telethon uploader).
+# From this folder: pip install -r requirements.txt
+# From repo root:    pip install -r requirements.txt  (root file includes this one)
+telethon==1.28.0
+tqdm==4.66.1
+python-dotenv==1.0.0

@@ -1,0 +1,3 @@
+# Install from repo root (Codespaces / CI / clone at Mark-2):
+#   pip install -r requirements.txt
+-r Telegram_Master/requirements.txt
